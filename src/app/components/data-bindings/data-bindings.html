@@ -1,0 +1,123 @@
+<p>data-bindings works!</p>
+
+
+<table border="1px">
+    <thead>
+
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <h2>{{courseName}}</h2>
+            </td>
+            <td>{{courseName}}</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" value="{{courseName}}">
+            </td>
+            <td>
+                <input type="text" placeholder="{{hintPlaceHolder}}">
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+
+<hr>
+<div class="{{cssclassCircle}}">{{courseName}}</div>
+{{courseName}}
+
+<hr>
+<hr>
+
+<table border="1px" style="width: 100%">
+    <thead>
+
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <input type="text" [value]="studentName" placeholder="">
+            </td>
+            <td>
+                <select name="" id="" [value]="selectCity">
+                    <option value="nagpur">nagpur</option>
+                    <option value="mumbai">mumbai</option>
+                    <option value="pune">pune</option>
+
+                </select>
+            </td>
+            <td [class]="darkBackGroundColor">
+                222
+            </td>
+            <td>
+                <textarea [rows]="numofRows" name="" id=""></textarea>
+            </td>
+            <td>
+                <input [type]="myInputType">
+            </td>
+            <td>
+                <input type="text" minlength="3" maxlength="5">
+            </td>
+        </tr>
+    </tbody>
+</table>
+<hr>
+<table>
+    <thead>
+
+    </thead>
+    <tbody>
+        <td>
+            <button (click)="onshowAlert()">show alert</button>
+        </td>
+        <td>
+            <select name="" id="" [value]="selectCity" (change)="onChange()">
+                <option value="Nagpur">Nagpur</option>
+                <option value="Mumbai" (click)="onMumbaiClick()">Mumbai</option> ///Click event won't work for option
+                tags , but html allow you write its
+                <option value="nagpur">nagpur</option>
+                <option value="pune">pune</option>
+            </select>
+        </td>
+        <td>
+            <input type="text" (change)="onTextChange()">
+        </td>
+        <td>
+            <input type="text" (input)="onTextChange()">
+        </td>
+    </tbody>
+</table>
+
+<div (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()"
+    style="width: 200px ; height: 200px; background-color: red;">
+    DDDDD
+</div>
+
+<table>
+    <tr>
+        <td>
+            <button (click)="onShowlanguageName('java')">show java</button>
+            <button (click)="onShowlanguageName('angular')">show angular</button>
+            <button (click)="onShowlanguageName('python')">show python</button>
+            <button (click)="onShowlanguageName('PHP')">show PHp</button>
+            <button (click)="onShowlanguageName('dot net')">show dot net</button>
+
+        </td>
+
+    </tr>
+    <tr>
+        <td>
+            <button (click)="givePieValue()">get pie value</button>
+        </td>
+        <td>
+            <h2>{{givePieValue()}}</h2>
+        </td>
+    </tr>
+    <tr>
+    
+        <td>{{getAddition(10,20)}}</td>
+         <td>{{getAddition(30,20)}}</td>
+    </tr>
+</table>
