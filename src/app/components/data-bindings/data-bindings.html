@@ -1,5 +1,36 @@
 <p>data-bindings works!</p>
 
+<table style="width: 100%">
+    <tr>
+        <td>course name =>{{courseName}}</td>
+        <td>
+            <input type="text" placeholder="interpolation" value="{{courseName}}">
+        </td>
+        <td>
+            <input type="text" placeholder="interpolation" [value]="courseName">
+        </td>
+        <td>
+            <input type="text" placeholder="interpolation" [(ngModel)]="courseName" class="form-control">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            {{isActive}}
+            <input type="checkbox" [(ngModel)]="isActive">
+        </td>
+        <td>
+            <select name="" id="" [(ngModel)]="selectCity">
+                <option value="nagpur">nagpur</option>
+                <option value="mumbai">mumbai</option>
+                <option value="pune">pune</option>
+            </select>
+        </td>
+    </tr>
+</table>
+
+<hr>
+<hr>
+
 
 <table border="1px">
     <thead>
@@ -116,8 +147,8 @@
         </td>
     </tr>
     <tr>
-    
+
         <td>{{getAddition(10,20)}}</td>
-         <td>{{getAddition(30,20)}}</td>
+        <td>{{getAddition(30,20)}}</td>
     </tr>
 </table>

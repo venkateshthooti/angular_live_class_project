@@ -1,7 +1,29 @@
-<!-- <H1>hello Venkatesh</H1>
-<p>welcome to the angular_live_class_project </p>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+       
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" routerLink="admin-page">admin-page</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="data-bindings">data-bindings</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link " routerLink="user-page">user-page</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "  routerLink="data-types">data-types</a>
+                </li>
+            </ul>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
 
 
-<app-data-types></app-data-types> -->
-
-<app-data-bindings></app-data-bindings>
+<router-outlet></router-outlet>
