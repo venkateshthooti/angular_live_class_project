@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-data-bindings',
   styleUrl: './data-bindings.scss',
   templateUrl: './data-bindings.html',
 })
 export class DataBindings {
+  isActive:boolean=true
 
   courseName:string="Angular"
 
