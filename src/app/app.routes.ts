@@ -4,6 +4,7 @@ import { DataBindings } from './components/data-bindings/data-bindings';
 import { DataTypes } from './components/data-types/data-types';
 import { UserPage } from './components/user-page/user-page';
 import { PageNotFound } from './components/page-not-found/page-not-found';
+import { StucturalDirectives } from './components/stuctural-directives/stuctural-directives';
 
 export const routes: Routes = [
     {
@@ -27,6 +28,10 @@ export const routes: Routes = [
     {
         path: "data-types",
         component: DataTypes
+    },
+     {
+        path: "structural_directives",
+        component: StucturalDirectives
     },
     {
         path:"**",
