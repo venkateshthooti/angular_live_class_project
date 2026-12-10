@@ -1,0 +1,152 @@
+<div class="row">
+    <div class="col-3">
+        <ul>
+            <li *ngFor="let item of cityList ">{{item}}</li>
+        </ul>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" *ngFor="let item of cityList">{{item}}</button>
+    </div>
+    <div class="col-3">
+        <select name="" id="">
+            <option *ngFor="let item of cityList">{{item}}</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        @for (item of productList; track $index) {
+        <label class="text-warning mx-2" for="">{{item}}</label>
+        }
+
+    </div>
+    <div class="col-3">
+
+        <select name="" id="">
+            @for (item of productList; track $index) {
+            <option value="">{{item}}</option>
+            }
+
+        </select>
+    </div>
+    <div class="col-3">
+        @for (item of productList; track $index) {
+        <input type="text" [value]="item">
+        <br>
+        }
+    </div>
+    <div class="col-3">
+        @for (item of inputTypetext; track $index) {
+        @if (item=="textarea") {
+        <textarea name="" id=""></textarea>
+        }@else if (item=="button") {
+        <button>Submit</button>
+        }@else {
+        <input [type]="item">
+        }
+
+        <br>
+        }
+    </div>
+</div>
+
+<hr>
+<hr>
+
+<div class="row">
+    <div class="col-4">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td>sr no</td>
+                    <td>studName</td>
+                    <td>city</td>
+                    <td>mobile</td>
+                    <td>Other</td>
+                    <td>status</td>
+                    <td>Subject list</td>
+                </tr>
+            </thead>
+            <tbody>
+                @for (studentObj of studentList; track $index ; let isFirst=$first ;let isLast=$last) {
+                <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{studentObj.studName}}</td>
+                    <td>{{studentObj.city}}</td>
+                    <td>{{studentObj.mobile}}</td>
+                    <td>{{isFirst}}----{{isLast}}</td>
+                    <!-- <td [class]="studentObj.isActive?'text-success':'text-danger'">{{studentObj.isActive?"active":"In-active"}}</td> -->
+                    <!-- <td>
+                        <p *ngIf="studentObj.isActive" class="text-success">Active</p>
+                        <p *ngIf="!studentObj.isActive" class="text-danger">In-Active</p>
+                     </td> -->
+                    <td>
+                        @if(studentObj.isActive){
+                        <p class="text-success">Active</p>
+                        }@else{
+                        <p class="text-danger">In-Active</p>
+                        }
+                    </td>
+                    <td>
+                        <ul>
+                            @for(subject of studentObj.subjectList;track $index ){
+                            <li>{{subject}}</li>
+                            }
+
+                        </ul>
+
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-4">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td>sr no</td>
+                    <td>studName</td>
+                    <td>city</td>
+                    <td>mobile</td>
+                    <td>first property</td>
+                    <td>last property</td>
+                    <td>Even</td>
+                    <td>Odd</td>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr
+                    *ngFor="let item of studentList; let srNo=index; let isFirst=first; let isLast=last; let isEven=even ; let isOdd=odd">
+                    <td>{{srNo+1}}</td>
+                    <td>{{item.studName}}</td>
+                    <td>{{item.city}}</td>
+                    <td>{{item.mobile}}</td>
+                    <td>{{isFirst}}</td>
+                    <td>{{isLast}}</td>
+                    <td>{{isEven}}</td>
+                    <td>{{isOdd}}</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+    <div class="col-4">
+        <div class="row">
+            @for (item of studentList; track $index) {
+            <div class="col-4 my-3">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <label for="">{{item.studName}}</label>
+                    </div>
+                    <div class="card-body">
+                        <label for="" class="mx-4">{{item.city}}</label>
+                        <label for="">{{item.mobile}}</label>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
