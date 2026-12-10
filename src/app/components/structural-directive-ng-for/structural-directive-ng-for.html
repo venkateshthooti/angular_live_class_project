@@ -1,3 +1,14 @@
+<ul class="nav nav-tabs">
+    @for (tabName of tabList; track $index) {
+    <li class="nav-item" (click)="onNavigateToTab(tabName)">
+        <a class="nav-link" [ngClass]="selectedTab==tabName?'active':''">{{tabName}}</a>
+    </li>
+
+    }
+
+</ul>
+
+
 <div class="row">
     <div class="col-3">
         <ul>

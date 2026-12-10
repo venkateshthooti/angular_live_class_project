@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf, NgClass } from '@angular/common';
 
 @Component({
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgClass],
   selector: 'app-structural-directive-ng-for',
   styleUrl: './structural-directive-ng-for.scss',
   templateUrl: './structural-directive-ng-for.html',
@@ -26,4 +26,12 @@ export class StructuralDirectiveNgFor {
     { studName: "Pavan", city: "Delhui", mobile: 786866786, isActive: true, subjectList: ["phy", "chemisty", "bio"] },
 
   ]
+
+  tabList: string[] = ["basic info", "salary details", "skils", "project", "experience"]
+  selectedTab: string = 'basic info'
+
+  onNavigateToTab(tabName: string) {
+    this.selectedTab = tabName
+
+  }
 }
