@@ -1,1 +1,94 @@
-<p>user-page works!</p>
+<div class="row">
+    <div [ngClass]="isSidePanelVisible?'col-7':'col-12'">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <div class="row">
+                    <div class="col-6">
+                        user List
+                    </div>
+                    <div class="col-6 text-end">
+                        <button (click)="onAddForm()">add</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <td>sr no</td>
+                            <td>studName</td>
+                            <td>city</td>
+                            <td>mobile</td>
+                            <td>status</td>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (studentObj of studentList; track $index ; let isFirst=$first ;let isLast=$last) {
+                        <tr>
+                            <td [ngStyle]="{color:studentObj.statusColor}">{{$index+1}}</td>
+                            <td [ngStyle]="{color:studentObj.statusColor}">{{studentObj.studName}}</td>
+                            <td [ngStyle]="{color:studentObj.statusColor}">{{studentObj.city}}</td>
+                            <td [ngStyle]="{color:studentObj.statusColor}">{{studentObj.mobile}}</td>
+                            <td [ngClass]="studentObj.isActive?'bg-success':'bg-danger'">
+                                {{studentObj.isActive?'Active':'Notactive'}}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @if (isSidePanelVisible==true) {
+    <div class="col-5">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <div class="row">
+                    <div class="col-6">
+                        user form
+                    </div>
+                    <div class="col-6 text-end">
+                        <button (click)="onRemoveForm()">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <button>Reset</button>
+                    </div>
+                    <div class="col-6">
+                        <button>save</button>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    }
+</div>

@@ -6,6 +6,7 @@ import { UserPage } from './components/user-page/user-page';
 import { PageNotFound } from './components/page-not-found/page-not-found';
 import { StucturalDirectives } from './components/stuctural-directives/stuctural-directives';
 import { StructuralDirectiveNgFor } from './components/structural-directive-ng-for/structural-directive-ng-for';
+import { NgClassNgStyleAttributeDirectives } from './components/ng-class-ng-style-attribute-directives/ng-class-ng-style-attribute-directives';
 
 export const routes: Routes = [
     {
@@ -37,6 +38,10 @@ export const routes: Routes = [
     {
         path: "structural_directives_ngFor",
         component: StructuralDirectiveNgFor
+    },
+    {
+        path:"ngClass_ngstyle",
+        component:NgClassNgStyleAttributeDirectives
     },
     {
         path: "**",
