@@ -8,6 +8,7 @@ import { StucturalDirectives } from './components/stuctural-directives/stuctural
 import { StructuralDirectiveNgFor } from './components/structural-directive-ng-for/structural-directive-ng-for';
 import { NgClassNgStyleAttributeDirectives } from './components/ng-class-ng-style-attribute-directives/ng-class-ng-style-attribute-directives';
 import { SignalBasic } from './components/signal-basic/signal-basic';
+import { GetApi } from './components/get-api/get-api';
 
 export const routes: Routes = [
     {
@@ -47,6 +48,10 @@ export const routes: Routes = [
     {
         path:'signal-basic',
         component:SignalBasic
+    },
+    {
+        path:'GET-api',
+        component:GetApi
     },
     {
         path: "**",

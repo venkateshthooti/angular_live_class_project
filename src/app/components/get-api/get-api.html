@@ -1,0 +1,55 @@
+<div class="row">
+    <div class="col-3">
+        <button (click)="getAllUsers()">Get all users</button>
+    </div>
+    <div class="col-3">
+        <button (click)="getAllPhotos()">Get all Photos</button>
+    </div>
+     <div class="col-3">
+        <button (click)="getAllCity()">Get all city</button>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        <ul>
+            @for (item of userData(); track $index) {
+            <li>{{item.name}}-----{{item.phone}}</li>
+
+            }
+
+        </ul>
+    </div>
+    <div class="col-3">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>title</th>
+                    <th>url</th>
+                    <th>thumbnail url</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of allPhotos(); track $index) {
+                <tr>
+                    <td>{{item.title}}</td>
+                    <td>{{item.url}}</td>
+                    <td>
+                        <img [src]="item.thumbnailUrl" alt="">
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-3">
+        <select class="form-select" name="" id="">
+            @for (item of cityList(); track $index) {
+                 <option [value]="item.cityId">{{item.cityName}}</option>
+
+            }
+           
+        </select>
+    </div>
+</div>
