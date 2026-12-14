@@ -7,6 +7,7 @@ import { PageNotFound } from './components/page-not-found/page-not-found';
 import { StucturalDirectives } from './components/stuctural-directives/stuctural-directives';
 import { StructuralDirectiveNgFor } from './components/structural-directive-ng-for/structural-directive-ng-for';
 import { NgClassNgStyleAttributeDirectives } from './components/ng-class-ng-style-attribute-directives/ng-class-ng-style-attribute-directives';
+import { SignalBasic } from './components/signal-basic/signal-basic';
 
 export const routes: Routes = [
     {
@@ -42,6 +43,10 @@ export const routes: Routes = [
     {
         path:"ngClass_ngstyle",
         component:NgClassNgStyleAttributeDirectives
+    },
+    {
+        path:'signal-basic',
+        component:SignalBasic
     },
     {
         path: "**",
