@@ -9,6 +9,8 @@ import { StructuralDirectiveNgFor } from './components/structural-directive-ng-f
 import { NgClassNgStyleAttributeDirectives } from './components/ng-class-ng-style-attribute-directives/ng-class-ng-style-attribute-directives';
 import { SignalBasic } from './components/signal-basic/signal-basic';
 import { GetApi } from './components/get-api/get-api';
+import { PostApi } from './components/post-api/post-api';
+import { VehicleMaster } from './components/vehicle-master/vehicle-master';
 
 export const routes: Routes = [
     {
@@ -53,6 +55,17 @@ export const routes: Routes = [
         path:'GET-api',
         component:GetApi
     },
+     {
+        path:'post-api',
+        component:PostApi
+    },
+      {
+        path:'vehicle',
+        component:VehicleMaster
+    },
+
+
+
     {
         path: "**",
         component: PageNotFound
