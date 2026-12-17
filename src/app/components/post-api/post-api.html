@@ -10,6 +10,7 @@
               <th>CustomerName</th>
               <th>CustomerCity</th>
               <th>MobileNo</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -19,6 +20,10 @@
                 <td>{{ item.customerName }}</td>
                 <td>{{ item.customerCity }}</td>
                 <td>{{ item.mobileNo }}</td>
+                <td>
+                  <button class="btn btn-warning" (click)="onEdit(item)">Edit</button>
+                  <button class="btn btn-danger" (click)="onDelete(item.customerId)">Delete</button>
+                </td>
               </tr>
             }
           </tbody>
@@ -33,27 +38,36 @@
         <div class="row">
           <div class="col-6 mb-2">
             <label for="">Enter name</label>
-            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.CustomerName" />
+            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.customerName" />
           </div>
           <div class="col-6 mb-2">
             <label for="">Enter City</label>
-            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.CustomerCity" />
+            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.customerCity" />
           </div>
           <div class="col-6 mb-2">
             <label for="">Enter Mobile</label>
-            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.MobileNo" />
+            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.mobileNo" />
           </div>
           <div class="col-6 mb-2">
             <label for="">Enter Email</label>
-            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.Email" />
+            <input type="text" class="form-control" [(ngModel)]="newCustomerObj.email" />
           </div>
         </div>
         <div class="row mt-3">
           <div class="col-6">
-            <button class="btn btn-secondary">Edit</button>
+            <button class="btn btn-secondary" (click)="onReset()">Reset</button>
           </div>
           <div class="col-6">
-            <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
+            <!-- @if (newCustomerObj.customerId == 0) {
+              <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
+            } @else {
+              <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
+            } -->
+            @if (isUpdateMode) {
+              <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
+            } @else {
+              <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
+            }
           </div>
         </div>
       </div>
