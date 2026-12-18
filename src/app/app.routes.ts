@@ -11,63 +11,71 @@ import { SignalBasic } from './components/signal-basic/signal-basic';
 import { GetApi } from './components/get-api/get-api';
 import { PostApi } from './components/post-api/post-api';
 import { VehicleMaster } from './components/vehicle-master/vehicle-master';
+import { ReactiveBasic } from './components/reactive-basic/reactive-basic';
+import { SignalFormBasic } from './components/signal-form-basic/signal-form-basic';
 
 export const routes: Routes = [
-    {
-        path: "",
-        redirectTo: "admin-page",
-        pathMatch: 'full'
-    },
-    {
-        path: "admin-page",
-        component: AdminPage
-    },
-    {
-        path: "data-bindings",
-        component: DataBindings
-    },
+  {
+    path: '',
+    redirectTo: 'admin-page',
+    pathMatch: 'full',
+  },
+  {
+    path: 'admin-page',
+    component: AdminPage,
+  },
+  {
+    path: 'data-bindings',
+    component: DataBindings,
+  },
 
-    {
-        path: "user-page",
-        component: UserPage
-    },
-    {
-        path: "data-types",
-        component: DataTypes
-    },
-    {
-        path: "structural_directives_ngIf",
-        component: StucturalDirectives
-    },
-    {
-        path: "structural_directives_ngFor",
-        component: StructuralDirectiveNgFor
-    },
-    {
-        path:"ngClass_ngstyle",
-        component:NgClassNgStyleAttributeDirectives
-    },
-    {
-        path:'signal-basic',
-        component:SignalBasic
-    },
-    {
-        path:'GET-api',
-        component:GetApi
-    },
-     {
-        path:'post-api',
-        component:PostApi
-    },
-      {
-        path:'vehicle',
-        component:VehicleMaster
-    },
+  {
+    path: 'user-page',
+    component: UserPage,
+  },
+  {
+    path: 'data-types',
+    component: DataTypes,
+  },
+  {
+    path: 'structural_directives_ngIf',
+    component: StucturalDirectives,
+  },
+  {
+    path: 'structural_directives_ngFor',
+    component: StructuralDirectiveNgFor,
+  },
+  {
+    path: 'ngClass_ngstyle',
+    component: NgClassNgStyleAttributeDirectives,
+  },
+  {
+    path: 'signal-basic',
+    component: SignalBasic,
+  },
+  {
+    path: 'GET-api',
+    component: GetApi,
+  },
+  {
+    path: 'post-api',
+    component: PostApi,
+  },
+  {
+    path: 'vehicle',
+    component: VehicleMaster,
+  },
+  {
+    path: 'reactive-basic',
+    component: ReactiveBasic,
+  },
+  {
+    path: 'signalForm-basic',
+    component: SignalFormBasic,
+  },
 
-
-
-    {
-        path: "**",
-        component: PageNotFound
-    }
+  {
+    path: '**',
+    component: PageNotFound,
+  },
 ];
