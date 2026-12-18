@@ -45,8 +45,9 @@ export class ReactiveBasic {
       .post('https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer', formValue)
       .subscribe({
         next: (res: any) => {
-          debugger;
+         
           if (res.result) {
+             debugger;
             alert('Customer created');
              this.getCustomer();
           } else {

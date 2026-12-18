@@ -12,6 +12,7 @@ import { GetApi } from './components/get-api/get-api';
 import { PostApi } from './components/post-api/post-api';
 import { VehicleMaster } from './components/vehicle-master/vehicle-master';
 import { ReactiveBasic } from './components/reactive-basic/reactive-basic';
+import { SignalFormBasic } from './components/signal-form-basic/signal-form-basic';
 
 export const routes: Routes = [
   {
@@ -67,6 +68,10 @@ export const routes: Routes = [
   {
     path: 'reactive-basic',
     component: ReactiveBasic,
+  },
+  {
+    path: 'signalForm-basic',
+    component: SignalFormBasic,
   },
 
   {
