@@ -1,9 +1,10 @@
+import { JsonPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal, ViewChild } from '@angular/core';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, JsonPipe],
   selector: 'app-post-api',
   styleUrl: './post-api.scss',
   templateUrl: './post-api.html',
@@ -24,32 +25,48 @@ export class PostApi {
 
   isUpdateMode: boolean = false;
 
+  @ViewChild('name') name!: NgModel;
+
+  isFormSubmitted = false;
+
   constructor() {
     this.getCustomer();
+    // console.log(this.name);
+  }
+  ngAfterViewInit() {
+    console.log(this.name);
+    console.log(this.name.errors);
+    console.log(this.name.control.errors);
   }
 
-  onSaveCustomer() {
+  onSaveCustomer(formValue: NgForm) {
+    // this.isFormSubmitted = true;
+    formValue.form.markAllAsTouched();
     debugger;
-    this.http
-      .post(
-        'https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer',
-        this.newCustomerObj,
-      )
-      .subscribe({
-        next: (res: any) => {
-          debugger;
-          if (res.result) {
-            // this.customerList.update(oldArray=>[...oldArray,this.newCustomerObj]);
-            alert('customer posted successfuly');
-            this.getCustomer();
-          } else {
-            alert(res.message);
-          }
-        },
-        error: (err: HttpErrorResponse) => {
-          debugger;
-        },
-      });
+    if (!formValue.invalid) {
+      debugger;
+      this.http
+        .post(
+          'https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer',
+          this.newCustomerObj,
+        )
+        .subscribe({
+          next: (res: any) => {
+            debugger;
+            if (res.result) {
+              // this.customerList.update(oldArray=>[...oldArray,this.newCustomerObj]);
+              alert('customer posted successfuly');
+              this.getCustomer();
+            } else {
+              alert(res.message);
+            }
+          },
+          error: (err: HttpErrorResponse) => {
+            debugger;
+          },
+        });
+    } else {
+    }
   }
 
   getCustomer() {
@@ -110,7 +127,7 @@ export class PostApi {
   }
 
   onDelete(id: number) {
-    debugger
+    debugger;
     const isDelete = confirm('Are you sure , you want to delete');
     if (isDelete) {
       debugger;

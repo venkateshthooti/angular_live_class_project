@@ -35,17 +35,36 @@
     <div class="card">
       <div class="card-header bg-warning">Vehicle Form</div>
       <div class="card-body">
-
         <form action="" [formGroup]="customerForm">
-            <!-- [formGroup] and formControlName directives provided by angular -->
+          <!-- [formGroup] and formControlName directives provided by angular -->
           <div class="row">
             <div class="col-6 mb-2">
               <label for="">Enter name</label>
               <input type="text" class="form-control" formControlName="customerName" />
+              --touched : {{ customerForm.get('customerName')?.['touched'] }} --{{
+                customerForm.get('customerName')?.errors | json
+              }}
+              @if (customerForm.get('customerName')?.touched || customerForm.get('customerName')?.dirty) {
+                <!-- tocuhed checks ,fiels touched or not BUT dirty checks field value changed or not -->
+                <div class="text-danger">
+                  @if (customerForm.get('customerName')?.errors?.['required']) {
+                    <span>Name is required</span>
+                  } @else if (customerForm.get('customerName')?.errors?.['minlength']) {
+                    <span>Name should be min 3 letters</span>
+                  }
+                </div>
+              }
             </div>
             <div class="col-6 mb-2">
               <label for="">Enter City</label>
               <input type="text" class="form-control" formControlName="customerCity" />
+              @if (customerForm.controls['customerCity'].touched) {
+                <div class="text-danger">
+                  @if (customerForm.controls['customerCity']?.errors?.['required']) {
+                    <span>City is required</span>
+                  }
+                </div>
+              }
             </div>
             <div class="col-6 mb-2">
               <label for="">Enter Mobile</label>
@@ -67,14 +86,15 @@
               <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
             } -->
               <!-- @if (isUpdateMode) { -->
-                <!-- <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button> -->
+              <!-- <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button> -->
               <!-- } @else { -->
-                <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
+              <!-- <button class="btn btn-success" [disabled]="customerForm.invalid" (click)="onSaveCustomer()">Save customer</button> -->
+               <button class="btn btn-success" (click)="onSaveCustomer()">Save customer</button>
               <!-- } -->
+             --invalid : {{customerForm.invalid}}
             </div>
           </div>
         </form>
-
       </div>
     </div>
   </div>
