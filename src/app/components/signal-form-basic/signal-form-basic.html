@@ -21,8 +21,8 @@
                 <td>{{ item.customerCity }}</td>
                 <td>{{ item.mobileNo }}</td>
                 <td>
-                  <!-- <button class="btn btn-warning" (click)="onEdit(item)">Edit</button>
-                  <button class="btn btn-danger" (click)="onDelete(item.customerId)">Delete</button> -->
+                  <button class="btn btn-warning" (click)="onEdit(item)">Edit</button>
+                  <button class="btn btn-danger" (click)="onDelete(item.customerId)">Delete</button>
                 </td>
               </tr>
             }
@@ -65,11 +65,11 @@
             } @else {
               <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
             } -->
-              <!-- @if (isUpdateMode) {
+              @if (isUpdateMode) {
                 <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
-              } @else { -->
+              } @else {
               <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
-              <!-- } -->
+              }
             </div>
           </div>
         </form>

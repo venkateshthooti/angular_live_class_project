@@ -9,7 +9,6 @@ import { form, FormField } from '@angular/forms/signals';
   templateUrl: './signal-form-basic.html',
 })
 export class SignalFormBasic {
-  
   customerObj = signal<CustomerModel>({
     customerId: 0,
     customerName: '',
@@ -23,6 +22,7 @@ export class SignalFormBasic {
   http = inject(HttpClient);
 
   customerList = signal<any[]>([]);
+  isUpdateMode: boolean = false;
 
   constructor() {
     this.getCustomer();
@@ -59,6 +59,30 @@ export class SignalFormBasic {
       error: (res: HttpErrorResponse) => {},
     });
   }
+
+  onUpdateCustomer() {
+    const formValue = this.customerForm().value();
+    debugger
+    this.http
+      .put(' https://api.freeprojectapi.com/api/CarRentalApp/UpdateCustomer', formValue)
+      .subscribe({
+        next: (res: any) => {
+          if (res.result) {
+            debugger
+            alert('updated successfully');
+          } else {
+            alert(res.message);
+          }
+        },
+      });
+  }
+
+  onEdit(customer: any) {
+    this.customerObj.set(customer);
+    this.isUpdateMode = true;
+  }
+
+  onDelete(id: number) {}
 }
 
 class CustomerModel {
