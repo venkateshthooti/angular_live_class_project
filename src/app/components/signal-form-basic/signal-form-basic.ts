@@ -1,9 +1,18 @@
+import { JsonPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  maxLength,
+  minLength,
+  pattern,
+  required,
+  schema,
+} from '@angular/forms/signals';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, JsonPipe],
   selector: 'app-signal-form-basic',
   styleUrl: './signal-form-basic.scss',
   templateUrl: './signal-form-basic.html',
@@ -17,7 +26,20 @@ export class SignalFormBasic {
     email: '',
   });
 
-  customerForm = form(this.customerObj);
+  customerForm = form(this.customerObj, (schema) => {
+    required(schema.customerName, { message: 'Name is required' });
+    minLength(schema.customerName, 3, { message: 'Name should be 3 letters' });
+
+    required(schema.customerCity, { message: 'City is reuired' });
+
+    required(schema.mobileNo, { message: 'mobile no is required' });
+    minLength(schema.mobileNo, 10, { message: 'mobile no min length 10' });
+    maxLength(schema.mobileNo, 10, { message: 'Mobile number max length 10' });
+    pattern(schema.mobileNo,  /^[6-9][0-9]*$/, { message: 'enter number only' });
+
+    required(schema.email,{message:'Email is required'})
+    pattern(schema.email,/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{3,}$/,{message:'Enter valid email'})
+  });
 
   http = inject(HttpClient);
 
@@ -26,6 +48,7 @@ export class SignalFormBasic {
 
   constructor() {
     this.getCustomer();
+    console.log(typeof this.customerObj().mobileNo,"aaaaa");
   }
 
   onSaveCustomer() {
@@ -62,13 +85,13 @@ export class SignalFormBasic {
 
   onUpdateCustomer() {
     const formValue = this.customerForm().value();
-    debugger
+    debugger;
     this.http
       .put(' https://api.freeprojectapi.com/api/CarRentalApp/UpdateCustomer', formValue)
       .subscribe({
         next: (res: any) => {
           if (res.result) {
-            debugger
+            debugger;
             alert('updated successfully');
           } else {
             alert(res.message);
