@@ -10,6 +10,7 @@ import {
   required,
   schema,
 } from '@angular/forms/signals';
+import { CustomerService } from '../../services/customer-service';
 
 @Component({
   imports: [FormField, JsonPipe],
@@ -45,10 +46,14 @@ export class SignalFormBasic {
 
   customerList = signal<any[]>([]);
   isUpdateMode: boolean = false;
+   custService = inject(CustomerService);
 
   constructor() {
     this.getCustomer();
     console.log(typeof this.customerObj().mobileNo,"aaaaa");
+      debugger;
+    this.custService.courseName;
+     console.log(this.custService.courseName, ' signal form ssssssssss ');
   }
 
   onSaveCustomer() {
