@@ -9,12 +9,15 @@ import {
   Validators,
 } from '@angular/forms';
 import { required } from '@angular/forms/signals';
+import { CustomerService } from '../../services/customer-service';
+import { ChildReactiveBasic } from '../child-reactive-basic/child-reactive-basic';
 
 @Component({
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule, JsonPipe,ChildReactiveBasic],
   selector: 'app-reactive-basic',
   styleUrl: './reactive-basic.scss',
   templateUrl: './reactive-basic.html',
+  providers: [CustomerService],
 })
 export class ReactiveBasic {
   customerForm: FormGroup = new FormGroup({
@@ -42,6 +45,8 @@ export class ReactiveBasic {
 
   customerList = signal<any[]>([]);
 
+  custService = inject(CustomerService);
+
   constructor() {
     this.getCustomer();
 
@@ -54,28 +59,57 @@ export class ReactiveBasic {
     // });
 
     console.log('constructor  : ', this.customerForm);
+    this.custService.courseName = 'java';
+    console.log(this.custService.courseName, ' reactive basic rrrrrrrrrr');
+    debugger;
+    const squreResult = this.custService.getSuare(20);
   }
+  // getSuare(num: number) {
+  //   debugger
+  //   const squareResult = num * num;
+  //   return squareResult;
+  // }
 
+  // onSaveCustomer() {
+  //   console.log('on submit : ', this.customerForm);
+  //   this.customerForm.markAllAsTouched();
+  //   const formValue = this.customerForm.value;
+  //   debugger;
+  //   if (!this.customerForm.invalid) {
+  //     this.http
+  //       .post('https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer', formValue)
+  //       .subscribe({
+  //         next: (res: any) => {
+  //           if (res.result) {
+  //             debugger;
+  //             alert('Customer created');
+  //             this.getCustomer();
+  //           } else {
+  //             alert(res.message);
+  //           }
+  //         },
+  //         error: (err: HttpErrorResponse) => {},
+  //       });
+  //   }
+  // }
   onSaveCustomer() {
     console.log('on submit : ', this.customerForm);
-    this.customerForm.markAllAsTouched()
+    this.customerForm.markAllAsTouched();
     const formValue = this.customerForm.value;
     debugger;
     if (!this.customerForm.invalid) {
-      this.http
-        .post('https://api.freeprojectapi.com/api/CarRentalApp/CreateNewCustomer', formValue)
-        .subscribe({
-          next: (res: any) => {
-            if (res.result) {
-              debugger;
-              alert('Customer created');
-              this.getCustomer();
-            } else {
-              alert(res.message);
-            }
-          },
-          error: (err: HttpErrorResponse) => {},
-        });
+      this.custService.saveCustomer(formValue).subscribe({
+        next: (res: any) => {
+          if (res.result) {
+            debugger;
+            alert('Customer created');
+            this.getCustomer();
+          } else {
+            alert(res.message);
+          }
+        },
+        error: (err: HttpErrorResponse) => {},
+      });
     }
   }
 

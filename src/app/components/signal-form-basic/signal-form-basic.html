@@ -41,18 +41,51 @@
             <div class="col-6 mb-2">
               <label for="">Enter name</label>
               <input type="text" class="form-control" [formField]="customerForm.customerName" />
+              @if (customerForm.customerName().touched()) {
+                <div class="text-danger">
+                  <!-- {{customerForm.customerName().errors() | json}} -->
+                  @for (item of customerForm.customerName().errors(); track $index) {
+                    <span>{{ item.message }}</span>
+                  }
+                </div>
+              }
             </div>
             <div class="col-6 mb-2">
               <label for="">Enter City</label>
               <input type="text" class="form-control" [formField]="customerForm.customerCity" />
+              @if (customerForm.customerCity().touched()) {
+                <div class="text-danger">
+                  @for (item of customerForm.customerCity().errors(); track $index) {
+                    <span>{{ item.message }}</span>
+                  }
+                </div>
+              }
             </div>
             <div class="col-6 mb-2">
               <label for="">Enter Mobile</label>
               <input type="text" class="form-control" [formField]="customerForm.mobileNo" />
+              @if (customerForm.mobileNo().touched()) {
+                <div class="text-danger">
+                  @for (item of customerForm.mobileNo().errors(); track $index) {
+                    <span>{{ item.message }}</span>
+                  }
+                </div>
+                <!-- {{ customerObj().mobileNo }} -->
+                {{ customerForm.mobileNo().value() }}
+                {{ customerForm.mobileNo().errors() | json }}
+              }
             </div>
             <div class="col-6 mb-2">
               <label for="">Enter Email</label>
               <input type="text" class="form-control" [formField]="customerForm.email" />
+              @if (customerForm.email().touched()) {
+                <div class="text-danger">
+                  @for (item of customerForm.email().errors(); track $index) {
+                    <span>{{ item.message }}</span>
+                  }
+                </div>
+                {{ customerForm.email().errors() | json }}
+              }
             </div>
           </div>
           <div class="row mt-3">
@@ -68,7 +101,7 @@
               @if (isUpdateMode) {
                 <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
               } @else {
-              <button class="btn btn-success" (click)="onSaveCustomer()">Save</button>
+                <button class="btn btn-success" [disabled]="customerForm().invalid()" (click)="onSaveCustomer()">Save Customer</button>
               }
             </div>
           </div>

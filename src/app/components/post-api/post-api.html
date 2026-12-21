@@ -138,7 +138,7 @@
               @if (isUpdateMode) {
                 <button class="btn btn-warning" (click)="onUpdateCustomer()">Update</button>
               } @else {
-                ---{{ formInstance.invalid }}
+                ---is form invalid : {{ formInstance.invalid }}
                 <!-- <button
                   class="btn btn-success"
                   [disabled]="formInstance.invalid"
