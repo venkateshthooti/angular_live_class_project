@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-2">
+    firstName => {{ firstName }}
+    <br />
+    {{ firstName | uppercase }}
+  </div>
+  <div class="col-2">
+    course => {{ course }}
+    <br />
+    {{ course | lowercase }}
+  </div>
+  <div class="col-2">
+    fullName => {{ fullName }}
+    <br />
+    {{ fullName | titlecase }}
+  </div>
+  <div class="col-3">
+    cityList => {{ cityList | json }}
+    <br />
+    {{ cityList | slice: 1 : 4 }} // index 1 includede and 4 excluded
+  </div>
+  <div class="col-2">
+    firstName 2 to 5 => {{ firstName }}
+    <br />
+    {{ firstName | slice: 2 : 6 }} // 2 includede and 6 excluded
+  </div>
+  <div class="col-2">
+    productprice => {{ productprice }}
+    <br />
+    {{ productprice | number: '1.2' }}
+  </div>
+  <div class="col-2">
+    price => {{ price }}
+    <br />
+    {{ price  | number:'1.2-4'  }}
+  </div>
+  <div class="col-2">
+    newPrice => {{ newPrice }}
+    <br />
+    {{ newPrice | number: "1.2-3" }}
+  </div>
+{{  - If the next digit is 0, 1, 2, 3, or 4 → Don't increase the last kept digit.
+- If the next digit is 5, 6, 7, 8, or 9 → Increase the last kept digit by 1.
+The next digit is 6, so we need to round up the last kept digit.
+We cannot keep 10 in a single digit position.
+
+So:
+- Write 0 in that position.
+- Carry 1 to the previous digit.
+- Previous digit is 8, so 8 + 1 = 9.
+Result:
+25.6790}}
+<hr>
+ <div class="col-2">
+    studentObj => {{ studentObj }}
+    <br />
+    {{ studentObj | json }}
+    //json pipe converts original object into string or stringfy
+  </div>
+</div>
+<hr />
+
+<div class="row">
+  <div class="col-3">currentDate = > {{ currentDate }}</div>
+  <div class="col-3">
+    {{ currentDate | date }}
+     <br />
+    {{ currentDate | date: 'dd/MM/yy' }}
+    <br />
+    {{ currentDate | date: 'dd-MM-yy' }}
+    <br />
+    {{ currentDate | date: 'dd-MMM-yyyy' }}
+    <br />
+    {{ currentDate | date: 'dd-MMMM-yyyy' | uppercase}}
+    <!-- <br />
+    {{ currentDate | date: 'dd-MMMMM-yyyy' }}
+      <br />
+    {{ currentDate | date: 'dd-MMMMMM-yyyy' }} -->
+    <br />
+    {{ currentDate | date: 'hh-mm-ss' }}
+    <br />
+    {{ currentDate | date: 'dd-MM-yy hh-mm-ss' }}
+     <br />
+    {{ currentDate | date: 'dd-MM-yy' }} {{ currentDate | date: 'hh-mm-ss' }}
+  </div>
+</div>
