@@ -61,20 +61,26 @@ Result:
 <hr />
 
 <div class="row">
-  <div class="col-3">date = > {{ date }}</div>
+  <div class="col-3">currentDate = > {{ currentDate }}</div>
   <div class="col-3">
-    {{ date | date }}
+    {{ currentDate | date }}
+     <br />
+    {{ currentDate | date: 'dd/MM/yy' }}
     <br />
-    {{ date | date: 'dd-MM-yy' }}
+    {{ currentDate | date: 'dd-MM-yy' }}
     <br />
-    {{ date | date: 'dd-MMM-yyyy' }}
+    {{ currentDate | date: 'dd-MMM-yyyy' }}
     <br />
-    {{ date | date: 'dd-MMMM-yyyy' }}
+    {{ currentDate | date: 'dd-MMMM-yyyy' | uppercase}}
     <!-- <br />
-    {{ date | date: 'dd-MMMMM-yyyy' }}
+    {{ currentDate | date: 'dd-MMMMM-yyyy' }}
       <br />
-    {{ date | date: 'dd-MMMMMM-yyyy' }} -->
+    {{ currentDate | date: 'dd-MMMMMM-yyyy' }} -->
     <br />
-    {{ date | date: 'hh-mm-ss' }}
+    {{ currentDate | date: 'hh-mm-ss' }}
+    <br />
+    {{ currentDate | date: 'dd-MM-yy hh-mm-ss' }}
+     <br />
+    {{ currentDate | date: 'dd-MM-yy' }} {{ currentDate | date: 'hh-mm-ss' }}
   </div>
 </div>

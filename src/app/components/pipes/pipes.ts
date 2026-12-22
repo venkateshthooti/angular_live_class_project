@@ -27,7 +27,7 @@ export class Pipes {
   price='25.6789654'
   newPrice="12.9996"
 
-  date = new Date();
+  currentDate = new Date();
 
   studentObj={
     name:'venkat',
