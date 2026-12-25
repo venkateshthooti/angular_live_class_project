@@ -15,6 +15,8 @@ import { ReactiveBasic } from './components/reactive-basic/reactive-basic';
 import { SignalFormBasic } from './components/signal-form-basic/signal-form-basic';
 import { Pipes } from './components/pipes/pipes';
 import { LifeCycleHooks } from './components/life-cycle-hooks/life-cycle-hooks';
+import { ViewChildComponent } from './components/view-child/view-child';
+import { Booking } from './components/booking/booking';
 
 export const routes: Routes = [
   {
@@ -82,6 +84,10 @@ export const routes: Routes = [
   {
     path: 'life-cycle-hooks',
     component: LifeCycleHooks,
+  },
+  {
+    path: 'booking',
+    component: Booking,
   },
 
   {

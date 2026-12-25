@@ -1,0 +1,139 @@
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <!-- Bookings table -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Booking List</h4>
+        </div>
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Sr. no</th>
+                  <th>Booking ID</th>
+                  <th>customerName</th>
+                  <th>brand and model</th>
+                  <th>mobileNo</th>
+                  <th>Booking Date</th>
+                  <th>Total Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (carBooking of carBookingsList(); track $index) {
+                  <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ carBooking.bookingId }}</td>
+                    <td>{{ carBooking.customerName }}</td>
+                    <td>{{ carBooking.brand }}-{{carBooking.model}}</td>
+                    <td>{{ carBooking.mobileNo }}</td>
+                    <td>{{ carBooking.bookingDate }}</td>
+                    <td>{{ carBooking.totalBillAmount }}</td>
+                    
+                    <!-- <td colspan="7" class="text-center text-muted">No bookings to display</td> -->
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking form -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Booking Details</h4>
+        </div>
+
+        <div class="card-body">
+          <form>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="customerName" class="form-label">Customer Name</label>
+                <input id="customerName" name="customerName" [(ngModel)]="carBookingFormObj.customerName" type="text" class="form-control" />
+              </div>
+
+              <div class="col-6">
+                <label for="customerCity" class="form-label">Customer City</label>
+                <input id="customerCity" name="customerCity" [(ngModel)]="carBookingFormObj.customerCity" type="text" class="form-control" />
+              </div>
+
+              <div class="col-6">
+                <label for="mobileNo" class="form-label">Mobile Number</label>
+                <input id="mobileNo" name="mobileNo" type="tel" [(ngModel)]="carBookingFormObj.mobileNo" class="form-control" />
+              </div>
+
+              <div class="col-6">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" [(ngModel)]="carBookingFormObj.email" class="form-control" />
+              </div>
+
+              <!-- <div class="col-6">
+                <label for="bookingId" class="form-label">Booking ID</label>
+                <input id="bookingId" name="bookingId" type="number" [(ngModel)]="carBookingFormObj." class="form-control" />
+              </div> -->
+
+              <div class="col-6">
+                <label for="carId" class="form-label">Car ID</label>
+                <!-- <input id="carId" name="carId" type="number" class="form-control" /> -->
+                <select name="carId" id="carId"  type="text" class="form-select" [(ngModel)]="carBookingFormObj.carId">
+                  <option value="0">Select a car</option>
+                  @for (car of carList(); track $index) {
+                    
+                    <option [value]="car.carId">{{car.carId}}-{{ car.brand }}- {{ car.model }}</option>
+ 
+                  }
+                  
+                </select>
+              </div>
+
+              <div class="col-6">
+                <label for="bookingDate" class="form-label">Booking Date and Time</label>
+                <input
+                  id="bookingDate"
+                  name="bookingDate"
+                  type="datetime-local"
+                  class="form-control"
+                  [(ngModel)]="carBookingFormObj.bookingDate"
+                />
+              </div>
+
+              <div class="col-6">
+                <label for="discount" class="form-label">Discount</label>
+                <input
+                  id="discount"
+                  name="discount"
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  [(ngModel)]="carBookingFormObj.discount"
+                />
+              </div>
+
+              <div class="col-6">
+                <label for="totalBillAmount" class="form-label">Total Bill Amount</label>
+                <input
+                  id="totalBillAmount"
+                  name="totalBillAmount"
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  [(ngModel)]="carBookingFormObj.totalBillAmount"
+                />
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3">
+              <button type="reset" class="btn btn-outline-secondary">Reset</button>
+              <button type="submit" class="btn btn-primary" (click)="onPostBooking()">Save Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

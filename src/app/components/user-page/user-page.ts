@@ -20,8 +20,6 @@ export class UserPage {
 
   ]
 
-
-
   isSidePanelVisible: boolean = false
 
   onAddForm() {
