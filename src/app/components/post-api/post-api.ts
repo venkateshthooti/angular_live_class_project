@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { CustomerService } from '../../services/customer-service';
+import { CustomerModel } from '../../models/customer.model';
 
 @Component({
   imports: [FormsModule, JsonPipe],
@@ -11,16 +12,10 @@ import { CustomerService } from '../../services/customer-service';
   templateUrl: './post-api.html',
 })
 export class PostApi {
-  newCustomerObj: any = {
-    customerId: 0,
-    customerName: '',
-    customerCity: '',
-    mobileNo: '',
-    email: '',
-  };
+  newCustomerObj: CustomerModel = new CustomerModel()
 
   // customerList:any[]=[]
-  customerList = signal<any[]>([]);
+  customerList = signal<CustomerModel[]>([]);
 
   http = inject(HttpClient);
 
@@ -182,13 +177,7 @@ export class PostApi {
   }
 
   onReset() {
-    this.newCustomerObj = {
-      customerId: 0,
-      customerName: '',
-      customerCity: '',
-      mobileNo: '',
-      email: '',
-    };
+    this.newCustomerObj = new CustomerModel()
   }
 
   onDelete(id: number) {

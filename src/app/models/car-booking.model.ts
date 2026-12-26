@@ -20,15 +20,22 @@ export class CarBooking {
     this.totalBillAmount = 0;
   }
 }
-
-export interface BookignListResponse {
-  bookingId: 0;
-  bookingDate: '';
-  discount: 0;
-  totalBillAmount: 0;
-  customerName: '';
-  mobileNo: '';
-  brand: '';
-  model: '';
-  bookingUid: '';
+interface IBookingListPartialRes {
+  bookingId: number;
+  bookingDate: string;
+  discount: number;
 }
+export interface IBookingListData extends IBookingListPartialRes {
+  totalBillAmount: number;
+  customerName: string;
+  mobileNo: string;
+  brand: string;
+  model: string;
+  bookingUid: string;
+}
+
+export type BookingListRes = {
+  message: string;
+  result: boolean;
+  data: IBookingListData[];
+};
