@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { BookignListResponse, CarBooking } from '../models/car-booking.model';
+import { BookingListRes, CarBooking } from '../models/car-booking.model';
 import { Observable } from 'rxjs';
 
 @Service()
@@ -18,8 +18,8 @@ export class CarService {
     );
   }
 
-  getAllBookingList(): Observable<BookignListResponse> {
-    return this.http.get<BookignListResponse>(
+  getAllBookingList(): Observable<BookingListRes> {
+    return this.http.get<BookingListRes>(
       'https://api.freeprojectapi.com/api/CarRentalApp/geAllBookings',
     );
   }
