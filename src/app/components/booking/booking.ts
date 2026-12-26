@@ -3,6 +3,7 @@ import { CarService } from '../../services/car-service';
 import { FormsModule } from '@angular/forms';
 import { BookingListRes, CarBooking, IBookingListData } from '../../models/car-booking.model';
 import { HttpErrorResponse } from '@angular/common/http';
+import { getSquare, getSum } from '../../helper/common.helper';
 
 @Component({
   imports: [FormsModule],
@@ -15,12 +16,15 @@ export class Booking implements OnInit {
 
   carList = signal<any[]>([]);
 
-  carBookingFormObj: CarBooking = new CarBooking();  //if we want to initialize varible or object with default values we  use class model
+  carBookingFormObj: CarBooking = new CarBooking(); //if we want to initialize varible or object with default values we  use class model
   carBookingsList = signal<IBookingListData[]>([]); // if we dont want initialization , then go with interface
 
   constructor() {}
 
   ngOnInit(): void {
+    debugger;
+    const squareresult = getSquare(5);
+    const sumResult = getSum(6, 6);
     this.getCars();
     this.onGetAllBookings();
   }
@@ -28,7 +32,7 @@ export class Booking implements OnInit {
   getCars() {
     this.carService.getCars().subscribe({
       next: (res: any) => {
-        debugger;
+        //debugger;
         if (res.result) {
           this.carList.set(res.data);
         } else {
@@ -39,10 +43,10 @@ export class Booking implements OnInit {
   }
 
   onPostBooking() {
-    debugger;
+    //debugger;
     this.carService.createBooking(this.carBookingFormObj).subscribe({
       next: (res: any) => {
-        debugger;
+        //debugger;
         if (res.result) {
           alert('Booking Created successfully');
           this.onGetAllBookings();
@@ -57,11 +61,11 @@ export class Booking implements OnInit {
   }
 
   onGetAllBookings() {
-    debugger;
+    //debugger;
     this.carService.getAllBookingList().subscribe({
       next: (res: BookingListRes) => {
         if (res.result) {
-          debugger;
+          //debugger;
           this.carBookingsList.set(res.data);
         } else {
           alert(res.message);

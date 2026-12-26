@@ -7,12 +7,22 @@ export class CustomerService {
   http = inject(HttpClient);
 
   courseName = 'angular';
+  inputNum:number=0
 
   constructor() {}
 
-  getSuare(num: number) {
-    debugger
+  getSuare(num: number) { // this is PURE function because we call this function multiple
+  //  times by passing 5 it will give same  result 
+     debugger
     const squareResult = num * num;
+    return squareResult;
+  }
+   getSuare2(num: number) { 
+    // this is not PURE function why because we call this function multiple 
+    // times by passing 5  it won't give us same result 
+    //why because inputNum is global variable so its value might be changed
+     debugger
+    const squareResult = num * this.inputNum;
     return squareResult;
   }
 
