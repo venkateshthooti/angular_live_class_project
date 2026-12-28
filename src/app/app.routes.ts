@@ -17,77 +17,93 @@ import { Pipes } from './components/pipes/pipes';
 import { LifeCycleHooks } from './components/life-cycle-hooks/life-cycle-hooks';
 import { ViewChildComponent } from './components/view-child/view-child';
 import { Booking } from './components/booking/booking';
+import { Login } from './components/login/login';
+import { Layout } from './components/layout/layout';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'admin-page',
+    redirectTo: 'login',
     pathMatch: 'full',
   },
   {
-    path: 'admin-page',
-    component: AdminPage,
+    path: 'login',
+    component: Login,
   },
   {
-    path: 'data-bindings',
-    component: DataBindings,
-  },
+    path: 'layout',
+    component: Layout,
+    canActivate:[authGuard],
+    children: [
+      {
+        path: 'dashboard',
+        component: AdminPage,
+      },
+      {
+        path: 'data-bindings',
+        component: DataBindings,
+        //  canActivate:[authGuard],
+      },
 
-  {
-    path: 'user-page',
-    component: UserPage,
-  },
-  {
-    path: 'data-types',
-    component: DataTypes,
-  },
-  {
-    path: 'structural_directives_ngIf',
-    component: StucturalDirectives,
-  },
-  {
-    path: 'structural_directives_ngFor',
-    component: StructuralDirectiveNgFor,
-  },
-  {
-    path: 'ngClass_ngstyle',
-    component: NgClassNgStyleAttributeDirectives,
-  },
-  {
-    path: 'signal-basic',
-    component: SignalBasic,
-  },
-  {
-    path: 'GET-api',
-    component: GetApi,
-  },
-  {
-    path: 'post-api',
-    component: PostApi,
-  },
-  {
-    path: 'vehicle',
-    component: VehicleMaster,
-  },
-  {
-    path: 'reactive-basic',
-    component: ReactiveBasic,
-  },
-  {
-    path: 'signalForm-basic',
-    component: SignalFormBasic,
-  },
-  {
-    path: 'pipes',
-    component: Pipes,
-  },
-  {
-    path: 'life-cycle-hooks',
-    component: LifeCycleHooks,
-  },
-  {
-    path: 'booking',
-    component: Booking,
+      {
+        path: 'user-page',
+        component: UserPage,
+        //  canActivate:[authGuard],
+      },
+      {
+        path: 'data-types',
+        component: DataTypes,
+      },
+      {
+        path: 'structural_directives_ngIf',
+        component: StucturalDirectives,
+      },
+      {
+        path: 'structural_directives_ngFor',
+        component: StructuralDirectiveNgFor,
+      },
+      {
+        path: 'ngClass_ngstyle',
+        component: NgClassNgStyleAttributeDirectives,
+      },
+      {
+        path: 'signal-basic',
+        component: SignalBasic,
+      },
+      {
+        path: 'GET-api',
+        component: GetApi,
+      },
+      {
+        path: 'post-api',
+        component: PostApi,
+      },
+      {
+        path: 'vehicle',
+        component: VehicleMaster,
+      },
+      {
+        path: 'reactive-basic',
+        component: ReactiveBasic,
+      },
+      {
+        path: 'signalForm-basic',
+        component: SignalFormBasic,
+      },
+      {
+        path: 'pipes',
+        component: Pipes,
+      },
+      {
+        path: 'life-cycle-hooks',
+        component: LifeCycleHooks,
+      },
+      {
+        path: 'booking',
+        component: Booking,
+      },
+    ],
   },
 
   {

@@ -5,7 +5,7 @@ import { DataBindings } from './components/data-bindings/data-bindings';
 
 @Component({
   selector: 'app-root',
-  imports: [ RouterLink, RouterOutlet],
+  imports: [  RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
